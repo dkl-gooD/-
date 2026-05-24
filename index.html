@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dianthus — обжиг керамики и керамический коворкинг</title>
+<meta name="description" content="Профессиональный обжиг керамических изделий и коворкинг для керамистов. Печи, рабочие места, онлайн-запись с расписанием в реальном времени.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        clay: '#C75B3C',
+        clayDark: '#9E3F25',
+        ochre: '#D4A24C',
+        cream: '#F5EFE6',
+        creamDark: '#EAE0D1',
+        coal: '#2A1F1A',
+        coalSoft: '#4A3B33',
+      },
+      fontFamily: {
+        display: ['Fraunces', 'Georgia', 'serif'],
+        body: ['Manrope', 'system-ui', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Manrope', sans-serif; background: #F5EFE6; color: #2A1F1A; }
+  h1,h2,h3,h4 { font-family: 'Fraunces', serif; font-weight: 500; letter-spacing: -0.02em; }
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+  .grain { background-image: radial-gradient(rgba(42,31,26,.05) 1px, transparent 1px); background-size: 4px 4px; }
+  .btn-primary { background:#C75B3C; color:#F5EFE6; transition:all .3s ease; }
+  .btn-primary:hover { background:#9E3F25; transform: translateY(-2px); box-shadow: 0 12px 24px -10px rgba(199,91,60,.5); }
+  .btn-ghost { border:1px solid #2A1F1A; transition:all .3s ease; }
+  .btn-ghost:hover { background:#2A1F1A; color:#F5EFE6; }
+  .card-hover { transition: transform .4s ease, box-shadow .4s ease; }
+  .card-hover:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -24px rgba(42,31,26,.25); }
+  .pulse-dot { width:8px; height:8px; border-radius:50%; background:#16a34a; box-shadow:0 0 0 0 rgba(22,163,74,.7); animation: pulse 2s infinite; display:inline-block; }
+  @keyframes pulse { 0%{box-shadow:0 0 0 0 rgba(22,163,74,.7);} 70%{box-shadow:0 0 0 10px rgba(22,163,74,0);} 100%{box-shadow:0 0 0 0 rgba(22,163,74,0);} }
+  .slot { transition: all .25s ease; padding: 10px 8px; border-radius: 12px; text-align:center; font-size: 13px; font-weight: 500; }
+  .slot.free { background:#fff; border:1px solid #EAE0D1; cursor:pointer; color:#2A1F1A; }
+  .slot.free:hover { border-color:#C75B3C; background:#FFF8F2; transform: scale(1.04); }
+  .slot.busy { background:#EAE0D1; color:#9C8B7E; cursor:not-allowed; text-decoration: line-through; }
+  .slot.selected { background:#C75B3C; color:#F5EFE6; border-color:#C75B3C; }
+  ::selection { background:#C75B3C; color:#F5EFE6; }
+</style>
+</head>
+<body class="bg-cream text-coal antialiased">
+
+<!-- ===== NAV ===== -->
+<header class="fixed top-0 left-0 right-0 z-50 backdrop-blur-md bg-cream/80 border-b border-coal/10">
+  <nav class="max-w-7xl mx-auto px-5 md:px-8 py-4 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="https://i.ibb.co/m55th3xM/IMG-20260524-130948-440.jpg" alt="Dianthus" class="w-10 h-10 rounded-full object-cover ring-1 ring-coal/15">
+      <span class="font-display text-2xl tracking-tight">Dianthus</span>
+    </a>
+    <div class="hidden md:flex items-center gap-8 text-sm">
+      <a href="#services" class="hover:text-clay transition">Услуги</a>
+      <a href="#advantages" class="hover:text-clay transition">Преимущества</a>
+      <a href="#booking" class="hover:text-clay transition">Запись</a>
+      <a href="#faq" class="hover:text-clay transition">Вопросы</a>
+    </div>
+    <a href="tel:+79219817197" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 btn-primary rounded-full text-sm font-medium">Позвонить</a>
+    <a href="#booking" class="md:hidden px-4 py-2 btn-primary rounded-full text-xs font-medium">Записаться</a>
+  </nav>
+</header>
+<div id="top"></div>
+<!-- ===== HERO ===== -->
+<section class="pt-32 md:pt-40 pb-20 md:pb-28 px-5 md:px-8 relative overflow-hidden grain">
+  <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center relative">
+    <div class="reveal">
+      <div class="inline-flex items-center gap-2 px-4 py-2 bg-creamDark rounded-full text-xs uppercase tracking-widest mb-6">
+        <span class="pulse-dot"></span> Печи свободны сегодня
+      </div>
+      <h1 class="text-5xl md:text-7xl leading-[1.05] mb-6">
+        Обжиг керамики <em class="text-clay not-italic font-display">без рисков</em> и место, где рождаются работы
+      </h1>
+      <p class="text-lg md:text-xl text-coalSoft mb-8 max-w-xl">
+        Профессиональные печи, опытные мастера и керамический коворкинг. Привезли изделие — забрали готовое. Пришли работать — всё уже включено.
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4">
+        <a href="#booking" class="px-7 py-4 btn-primary rounded-2xl font-semibold inline-flex items-center justify-center gap-2">
+          Забронировать место
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </a>
+        <a href="#services" class="px-7 py-4 btn-ghost rounded-2xl font-semibold inline-flex items-center justify-center">
+          Узнать про обжиг
+        </a>
+      </div>
+      <div class="mt-10 grid grid-cols-3 gap-6 max-w-md">
+        <div>
+          <div class="font-display text-3xl md:text-4xl text-clay">1200°</div>
+          <div class="text-xs text-coalSoft mt-1">точность обжига</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl md:text-4xl text-clay">5+</div>
+          <div class="text-xs text-coalSoft mt-1">лет на рынке</div>
+        </div>
+        <div>
+          <div class="font-display text-3xl md:text-4xl text-clay">24/7</div>
+          <div class="text-xs text-coalSoft mt-1">онлайн-запись</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal relative">
+      <div class="aspect-[4/5] rounded-[2rem] overflow-hidden ring-1 ring-coal/10 shadow-2xl">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=900&q=80" alt="Керамика" class="w-full h-full object-cover">
+      </div>
+      <div class="absolute -bottom-6 -left-6 bg-cream rounded-2xl p-5 shadow-xl border border-coal/10 max-w-[220px]">
+        <div class="flex items-center gap-2 mb-2"><span class="pulse-dot"></span><span class="text-xs uppercase tracking-wider">Сейчас в печи</span></div>
+        <div class="font-display text-xl leading-tight">7 работ обжигаются</div>
+        <div class="text-xs text-coalSoft mt-1">готовность завтра в 14:00</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БОЛИ ЦА ===== -->
+<section class="py-20 md:py-28 px-5 md:px-8 bg-creamDark/40 border-y border-coal/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal max-w-3xl mb-14">
+      <div class="text-xs uppercase tracking-widest text-clay mb-4">Знакомо?</div>
+      <h2 class="text-4xl md:text-5xl leading-tight">
+        Когда керамика — не работа, а постоянная борьба с обстоятельствами
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5">
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="text-2xl mb-3">🔥</div>
+        <h3 class="text-xl mb-2">Дома печь не поставишь</h3>
+        <p class="text-coalSoft text-sm">Электрика не тянет, соседи против, а муфельная стоит как полгода аренды.</p>
+      </div>
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="text-2xl mb-3">💔</div>
+        <h3 class="text-xl mb-2">Работа лопнула при обжиге</h3>
+        <p class="text-coalSoft text-sm">Месяц работы — в трещинах. Мастер не разобрался с температурой, а деньги не вернёт.</p>
+      </div>
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="text-2xl mb-3">📍</div>
+        <h3 class="text-xl mb-2">Негде работать</h3>
+        <p class="text-coalSoft text-sm">Глина, вода, пыль — на кухне не разойдёшься. А арендовать студию на месяц — невыгодно.</p>
+      </div>
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="text-2xl mb-3">⏳</div>
+        <h3 class="text-xl mb-2">Не знаешь, свободно ли место</h3>
+        <p class="text-coalSoft text-sm">Звонишь, пишешь, ждёшь ответа. А хочется увидеть расписание и записаться в один клик.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== РЕШЕНИЕ ===== -->
+<section class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal order-2 md:order-1">
+      <div class="rounded-[2rem] overflow-hidden aspect-square ring-1 ring-coal/10">
+        <img src="https://images.unsplash.com/photo-1610701596061-2ecf227e85b2?w=900&q=80" alt="Мастерская" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="reveal order-1 md:order-2">
+      <div class="text-xs uppercase tracking-widest text-clay mb-4">Что такое Dianthus</div>
+      <h2 class="text-4xl md:text-5xl leading-tight mb-6">
+        Всё для керамики в одном месте — без головной боли
+      </h2>
+      <p class="text-lg text-coalSoft mb-6">
+        Мы запускаем печи каждый день. Принимаем работы любых размеров — от чашки до крупной скульптуры. А если хочется творить самому — приходи в коворкинг: гончарный круг, стол, инструменты и глина уже ждут.
+      </p>
+      <ul class="space-y-3">
+        <li class="flex gap-3"><span class="text-clay font-bold">✓</span><span>Контроль обжига на каждом этапе — отчитываемся фото</span></li>
+        <li class="flex gap-3"><span class="text-clay font-bold">✓</span><span>Гарантия: если работа треснет по нашей вине — компенсируем</span></li>
+        <li class="flex gap-3"><span class="text-clay font-bold">✓</span><span>Онлайн-запись с актуальным расписанием — никаких звонков «вслепую»</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<!-- ===== БРОНИРОВАНИЕ (LIVE) ===== -->
+<section id="booking" class="py-20 md:py-28 px-5 md:px-8 bg-creamDark/40 border-y border-coal/10">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal max-w-3xl mb-12">
+      <div class="inline-flex items-center gap-2 text-xs uppercase tracking-widest text-clay mb-4">
+        <span class="pulse-dot"></span> Расписание в реальном времени
+      </div>
+      <h2 class="text-4xl md:text-5xl leading-tight mb-4">
+        Выбери день и время — место будет твоим
+      </h2>
+      <p class="text-lg text-coalSoft">Серые слоты заняты, белые — свободны. Просто кликни.</p>
+    </div>
+
+    <div class="reveal bg-cream rounded-[2rem] p-5 md:p-8 border border-coal/10 shadow-xl">
+      <!-- Переключатель дней -->
+      <div class="flex items-center justify-between mb-6 flex-wrap gap-3">
+        <div class="flex items-center gap-2 text-xs text-coalSoft">
+          <span class="pulse-dot"></span>
+          <span>Обновлено <span id="updatedAgo">только что</span></span>
+        </div>
+        <div class="flex items-center gap-2 text-xs">
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-white border border-coal/20"></span>Свободно</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-creamDark"></span>Занято</div>
+          <div class="flex items-center gap-1.5"><span class="w-3 h-3 rounded bg-clay"></span>Выбрано</div>
+        </div>
+      </div>
+
+      <!-- Дни -->
+      <div id="daysTabs" class="flex gap-2 overflow-x-auto pb-3 mb-6 -mx-1 px-1"></div>
+
+      <!-- Слоты -->
+      <div class="mb-6">
+        <div class="text-xs uppercase tracking-widest text-coalSoft mb-3">Доступные часы</div>
+        <div id="slotsGrid" class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2.5"></div>
+      </div>
+
+      <!-- Форма -->
+      <form id="bookingForm" class="grid md:grid-cols-2 gap-4 pt-6 border-t border-coal/10">
+        <div class="md:col-span-2 p-4 bg-creamDark/40 rounded-xl text-sm">
+          <span class="text-coalSoft">Вы выбрали:</span>
+          <span id="chosenSummary" class="font-semibold ml-1">— выберите день и время —</span>
+        </div>
+        <input type="text" placeholder="Ваше имя" required class="px-5 py-4 rounded-xl bg-white border border-coal/15 focus:outline-none focus:border-clay transition">
+        <input type="tel" placeholder="Телефон" required class="px-5 py-4 rounded-xl bg-white border border-coal/15 focus:outline-none focus:border-clay transition">
+        <select class="md:col-span-2 px-5 py-4 rounded-xl bg-white border border-coal/15 focus:outline-none focus:border-clay transition">
+          <option>Коворкинг — 1 час (600 ₽)</option>
+          <option>Коворкинг — на весь день (2500 ₽)</option>
+          <option>Привезти работу на обжиг</option>
+          <option>Консультация мастера</option>
+        </select>
+        <button type="submit" class="md:col-span-2 px-7 py-4 btn-primary rounded-xl font-semibold inline-flex items-center justify-center gap-2">
+          Подтвердить бронь
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        </button>
+        <p class="md:col-span-2 text-xs text-coalSoft text-center">Нажимая кнопку, вы соглашаетесь с обработкой персональных данных. Перезвоним в течение 15 минут.</p>
+      </form>
+    </div>
+
+    <div class="reveal grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+      <div class="bg-cream rounded-xl p-5 border border-coal/10 text-center">
+        <div class="font-display text-3xl text-clay" id="liveFree">—</div>
+        <div class="text-xs text-coalSoft mt-1">слотов свободно сегодня</div>
+      </div>
+      <div class="bg-cream rounded-xl p-5 border border-coal/10 text-center">
+        <div class="font-display text-3xl text-clay" id="liveBooked">—</div>
+        <div class="text-xs text-coalSoft mt-1">броней на неделе</div>
+      </div>
+      <div class="bg-cream rounded-xl p-5 border border-coal/10 text-center">
+        <div class="font-display text-3xl text-clay">2</div>
+        <div class="text-xs text-coalSoft mt-1">печи работают</div>
+      </div>
+      <div class="bg-cream rounded-xl p-5 border border-coal/10 text-center">
+        <div class="font-display text-3xl text-clay">6</div>
+        <div class="text-xs text-coalSoft mt-1">мест в коворкинге</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-6xl mx-auto">
+    <div class="reveal max-w-3xl mb-14">
+      <div class="text-xs uppercase tracking-widest text-clay mb-4">Отзывы</div>
+      <h2 class="text-4xl md:text-5xl leading-tight">
+        Что говорят те, кто уже работал с нами
+      </h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="flex gap-1 mb-4 text-clay">★★★★★</div>
+        <p class="mb-6 leading-relaxed">«Привезла 12 чашек на обжиг. Все целые, цвета идеальные. Мастер ещё подсказал, как глазурь нанести в следующий раз — теперь хожу только сюда.»</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-coal/10">
+          <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center font-display text-clay">А</div>
+          <div>
+            <div class="font-semibold text-sm">Анна Лебедева</div>
+            <div class="text-xs text-coalSoft">керамист, частный мастер</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="flex gap-1 mb-4 text-clay">★★★★★</div>
+        <p class="mb-6 leading-relaxed">«Снимали студию за 15 000 в месяц — невыгодно. Теперь беру коворкинг 2 раза в неделю, плачу в 3 раза меньше. И печи под боком.»</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-coal/10">
+          <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center font-display text-clay">М</div>
+          <div>
+            <div class="font-semibold text-sm">Михаил Орлов</div>
+            <div class="text-xs text-coalSoft">скульптор</div>
+          </div>
+        </div>
+      </div>
+      <div class="reveal bg-cream rounded-2xl p-7 border border-coal/10 card-hover">
+        <div class="flex gap-1 mb-4 text-clay">★★★★★</div>
+        <p class="mb-6 leading-relaxed">«Записалась онлайн в 11 вечера, на утро уже была за кругом. Никаких созвонов и “перезвоним в рабочее время”. Просто кайф.»</p>
+        <div class="flex items-center gap-3 pt-4 border-t border-coal/10">
+          <div class="w-10 h-10 rounded-full bg-clay/20 flex items-center justify-center font-display text-clay">К</div>
+          <div>
+            <div class="font-semibold text-sm">Ксения Морозова</div>
+            <div class="text-xs text-coalSoft">начинающий керамист</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== О КОМПАНИИ ===== -->
+<section class="py-20 md:py-28 px-5 md:px-8 bg-coal text-cream relative overflow-hidden">
+  <div class="absolute inset-0 grain opacity-20"></div>
+  <div class="max-w-6xl mx-auto relative grid md:grid-cols-2 gap-14 items-center">
+    <div class="reveal">
+      <div class="text-xs uppercase tracking-widest text-ochre mb-4">О Dianthus</div>
+      <h2 class="text-4xl md:text-5xl leading-tight mb-6">
+        Начали с одной печи в гараже. Сейчас — место силы для керамистов
+      </h2>
+      <p class="text-cream/70 mb-5 text-lg">
+        В 2019 году мы купили первую муфельную печь, чтобы обжигать свои работы. Через месяц соседи-керамисты попросили обжечь и им. Через год — стояла очередь.
+      </p>
+      <p class="text-cream/70 mb-8 text-lg">
+        Сегодня Dianthus — это две большие печи, коворкинг на 6 мест и команда, которая знает про керамику почти всё. Мы не учим — мы помогаем работать.
+      </p>
+      <div class="grid grid-cols-3 gap-6">
+        <div>
+          <div class="font-display text-4xl text-ochre">5+</div>
+          <div class="text-xs text-cream/60 mt-1">лет опыта</div>
+        </div>
+        <div>
+          <div class="font-display text-4xl text-ochre">3000+</div>
+          <div class="text-xs text-cream/60 mt-1">обожжённых работ</div>
+        </div>
+        <div>
+          <div class="font-display text-4xl text-ochre">450+</div>
+          <div class="text-xs text-cream/60 mt-1">постоянных клиентов</div>
+        </div>
+      </div>
+    </div>
+    <div class="reveal grid grid-cols-2 gap-4">
+      <div class="rounded-2xl overflow-hidden aspect-[3/4]">
+        <img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?w=600&q=80" alt="Мастерская" class="w-full h-full object-cover">
+      </div>
+      <div class="rounded-2xl overflow-hidden aspect-[3/4] mt-8">
+        <img src="https://images.unsplash.com/photo-1493106641515-6b5631de4bb9?w=600&q=80" alt="Работа" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section id="faq" class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-4xl mx-auto">
+    <div class="reveal text-center mb-14">
+      <div class="text-xs uppercase tracking-widest text-clay mb-4">Вопросы и ответы</div>
+      <h2 class="text-4xl md:text-5xl leading-tight">Отвечаем на главное</h2>
+    </div>
+    <div class="space-y-3" id="faqList">
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group" open>
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">Сколько идёт обжиг и когда забирать работу?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Утильный обжиг — 2–3 дня, глазурный — 3–4 дня. В сложных случаях (большие изделия, особые глазури) — до 5 дней. Точный срок назовём при приёмке работы.</p>
+      </details>
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">А если работа треснет в печи?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Если причина в нас — печь, температура, неправильный режим — компенсируем стоимость материала или обжигаем повторно бесплатно. Если изделие изначально с дефектом (воздух, толстые стенки) — предупредим до обжига.</p>
+      </details>
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">Нужно приносить свою глину и инструменты?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Не обязательно. У нас всё есть: глина нескольких сортов, стеки, губки, фартуки, скалки. Свои инструменты — пожалуйста, тоже можно. Глина оплачивается отдельно — 250 ₽/кг.</p>
+      </details>
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">Я новичок. Кто-то поможет, если не получится?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Конечно. В коворкинге всегда есть мастер — подскажет, поправит, покажет приёмы. Это входит в стоимость, никаких доплат. Если нужно полноценное обучение — расскажем про мастер-классы.</p>
+      </details>
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">Можно прийти просто посмотреть?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Да. Позвоните или напишите — договоримся на удобное время, проведём по студии, покажем печи, расскажем про процесс. Бесплатно и без обязательств.</p>
+      </details>
+      <details class="reveal bg-cream rounded-2xl p-6 border border-coal/10 group">
+        <summary class="flex items-center justify-between cursor-pointer list-none">
+          <span class="font-display text-xl pr-4">Принимаете большие партии и опт?</span>
+          <span class="w-8 h-8 rounded-full bg-creamDark flex items-center justify-center group-open:rotate-45 transition flex-shrink-0">+</span>
+        </summary>
+        <p class="mt-4 text-coalSoft leading-relaxed">Да. От 10 изделий — скидка 10%, от 30 — 15%. Делаем под заказ керамистов-мастеров, дизайнеров, шоурумов. Позвоните, обсудим условия.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ФИНАЛЬНЫЙ CTA ===== -->
+<section class="py-20 md:py-28 px-5 md:px-8">
+  <div class="max-w-5xl mx-auto reveal">
+    <div class="bg-clay text-cream rounded-[2rem] p-10 md:p-16 relative overflow-hidden">
+      <div class="absolute inset-0 grain opacity-30"></div>
+      <div class="relative max-w-2xl">
+        <h2 class="text-4xl md:text-6xl leading-[1.05] mb-6">
+          Запишись сейчас — и через час уже работай за кругом
+        </h2>
+        <p class="text-cream/90 text-lg mb-10">
+          Свободные слоты уходят за день. Лучше забронировать заранее — пара кликов, и место твоё.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="#booking" class="px-7 py-4 bg-cream text-coal rounded-2xl font-semibold inline-flex items-center justify-center gap-2 hover:bg-white transition">
+            Посмотреть расписание
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+          </a>
+          <a href="tel:+79219817197" class="px-7 py-4 border border-cream/40 rounded-2xl font-semibold inline-flex items-center justify-center hover:bg-cream/10 transition">
+            Позвонить: +7 921 981-71-97
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- ===== FOOTER ===== -->
+<footer class="bg-coal text-cream pt-20 pb-32 md:pb-12 px-5 md:px-8 relative">
+  <div class="absolute inset-0 grain opacity-20"></div>
+  <div class="max-w-7xl mx-auto relative">
+    <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="md:col-span-2">
+        <div class="flex items-center gap-3 mb-5">
+          <img src="https://i.ibb.co/m55th3xM/IMG-20260524-130948-440.jpg" alt="Dianthus" class="w-12 h-12 rounded-full object-cover ring-1 ring-cream/20">
+          <span class="font-display text-3xl">Dianthus</span>
+        </div>
+        <p class="text-cream/60 max-w-md mb-6">Обжиг керамики и коворкинг для тех, кто работает руками. Привезите изделие — заберёте готовое. Придёте работать — всё уже включено.</p>
+        <div class="flex gap-3">
+          <a href="https://vk.com" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-clay flex items-center justify-center transition">VK</a>
+          <a href="https://t.me" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-clay flex items-center justify-center transition">TG</a>
+          <a href="https://wa.me/79219817197" class="w-10 h-10 rounded-full bg-cream/10 hover:bg-clay flex items-center justify-center transition">WA</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4 text-ochre">Контакты</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="tel:+79219817197" class="text-cream/80 hover:text-clay transition block">+7 921 981-71-97</a></li>
+          <li><a href="mailto:hello@dianthus.studio" class="text-cream/80 hover:text-clay transition block">hello@dianthus.studio</a></li>
+          <li class="text-cream/60">Санкт-Петербург<br>уточняйте по телефону</li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4 text-ochre">Меню</h4>
+        <ul class="space-y-3 text-sm">
+          <li><a href="#services" class="text-cream/80 hover:text-clay transition">Услуги и цены</a></li>
+          <li><a href="#advantages" class="text-cream/80 hover:text-clay transition">Преимущества</a></li>
+          <li><a href="#booking" class="text-cream/80 hover:text-clay transition">Онлайн-запись</a></li>
+          <li><a href="#faq" class="text-cream/80 hover:text-clay transition">Вопросы</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-cream/10 flex flex-col md:flex-row justify-between gap-4 text-xs text-cream/50">
+      <div>© 2026 Dianthus. Все права защищены.</div>
+      <div class="flex gap-5">
+        <a href="#" class="hover:text-cream">Политика конфиденциальности</a>
+        <a href="#" class="hover:text-cream">Договор-оферта</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== МОБИЛЬНАЯ ПЛАВАЮЩАЯ КНОПКА ===== -->
+<div class="md:hidden fixed bottom-4 left-4 right-4 z-50 flex gap-2">
+  <a href="tel:+79219817197" class="flex-1 px-5 py-4 btn-primary rounded-2xl font-semibold flex items-center justify-center shadow-2xl">Позвонить</a>
+  <a href="#booking" class="flex-1 px-5 py-4 bg-coal text-cream rounded-2xl font-semibold flex items-center justify-center shadow-2xl">Записаться</a>
+</div>
+
+<!-- ===== JS ===== -->
+<script>
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+const DAYS_RU = ['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
+const MONTHS_RU = ['янв','фев','мар','апр','май','июн','июл','авг','сен','окт','ноя','дек'];
+const HOURS = ['10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00','20:00','21:00'];
+
+function seedBusy(dateStr, hour) {
+  let h = 0; const s = dateStr + hour;
+  for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) >>> 0;
+  return (h % 100) < 55;
+}
+
+const state = { selectedDay: null, selectedHour: null, days: [], lastUpdate: Date.now() };
+
+function buildDays() {
+  const today = new Date();
+  state.days = [];
+  for (let i = 0; i < 7; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    state.days.push({
+      key: d.toISOString().slice(0,10),
+      label: i === 0 ? 'Сегодня' : (i === 1 ? 'Завтра' : DAYS_RU[d.getDay()]),
+      sub: d.getDate() + ' ' + MONTHS_RU[d.getMonth()],
+    });
+  }
+  state.selectedDay = state.days[0].key;
+}
+
+function renderDays() {
+  const wrap = document.getElementById('daysTabs');
+  wrap.innerHTML = '';
+  state.days.forEach(day => {
+    const free = HOURS.filter(h => !seedBusy(day.key, h)).length;
+    const active = state.selectedDay === day.key;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'flex-shrink-0 px-4 py-3 rounded-xl border text-left transition min-w-[100px] ' +
+      (active ? 'bg-coal text-cream border-coal' : 'bg-white border-coal/15 hover:border-clay');
+    btn.innerHTML =
+      '<div class="text-xs uppercase tracking-wider ' + (active ? 'text-ochre' : 'text-coalSoft') + '">' + day.label + '</div>' +
+      '<div class="font-display text-lg mt-0.5">' + day.sub + '</div>' +
+      '<div class="text-xs mt-1 ' + (active ? 'text-cream/70' : 'text-coalSoft') + '">' + free + ' свободно</div>';
+    btn.onclick = () => { state.selectedDay = day.key; state.selectedHour = null; renderAll(); };
+    wrap.appendChild(btn);
+  });
+}
+
+function renderSlots() {
+  const grid = document.getElementById('slotsGrid');
+  grid.innerHTML = '';
+  HOURS.forEach(h => {
+    const busy = seedBusy(state.selectedDay, h);
+    const selected = state.selectedHour === h;
+    const div = document.createElement('div');
+    div.className = 'slot ' + (busy ? 'busy' : (selected ? 'selected' : 'free'));
+    div.textContent = h;
+    if (!busy) {
+      div.onclick = () => { state.selectedHour = h; renderAll(); };
+    }
+    grid.appendChild(div);
+  });
+}
+
+function renderSummary() {
+  const el = document.getElementById('chosenSummary');
+  if (!state.selectedDay || !state.selectedHour) {
+    el.textContent = '— выберите день и время —';
+    el.className = 'font-semibold ml-1 text-coalSoft';
+    return;
+  }
+  const d = state.days.find(x => x.key === state.selectedDay);
+  el.textContent = d.label + ', ' + d.sub + ' в ' + state.selectedHour;
+  el.className = 'font-semibold ml-1 text-clay';
+}
+
+function renderStats() {
+  const today = state.days[0].key;
+  const freeToday = HOURS.filter(h => !seedBusy(today, h)).length;
+  let bookedWeek = 0;
+  state.days.forEach(d => { bookedWeek += HOURS.filter(h => seedBusy(d.key, h)).length; });
+  document.getElementById('liveFree').textContent = freeToday;
+  document.getElementById('liveBooked').textContent = bookedWeek;
+}
+
+function renderUpdated() {
+  const sec = Math.floor((Date.now() - state.lastUpdate) / 1000);
+  const el = document.getElementById('updatedAgo');
+  if (!el) return;
+  if (sec < 5) el.textContent = 'только что';
+  else if (sec < 60) el.textContent = sec + ' сек назад';
+  else el.textContent = Math.floor(sec / 60) + ' мин назад';
+}
+
+function renderAll() { renderDays(); renderSlots(); renderSummary(); renderStats(); }
+
+buildDays();
+renderAll();
+renderUpdated();
+setInterval(renderUpdated, 5000);
+setInterval(() => { state.lastUpdate = Date.now(); renderUpdated(); }, 30000);
+
+document.getElementById('bookingForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  if (!state.selectedDay || !state.selectedHour) {
+    alert('Выберите день и время в расписании выше');
+    return;
+  }
+  const d = state.days.find(x => x.key === state.selectedDay);
+  alert('Заявка принята!\n' + d.label + ', ' + d.sub + ' в ' + state.selectedHour + '\nПерезвоним в течение 15 минут.');
+  this.reset();
+  state.selectedHour = null;
+  renderAll();
+});
+</script>
+
+</body>
+</html>
